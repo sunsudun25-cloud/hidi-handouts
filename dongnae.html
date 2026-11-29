@@ -82,6 +82,7 @@ details.more .pbox{font-size:.9em}
 table.rate{width:100%;border-collapse:collapse;font-size:17px}.rate th,.rate td{border:1.5px solid #dfe8f2;padding:6px}.rate th{background:#e6f3fb}
 .stars{white-space:nowrap}.stars button{background:none;border:none;font-size:24px;color:#c8d6e5;padding:0;min-width:24px;min-height:40px}.stars button.on{color:#f2b01e}
 .pk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.pk>span{flex:0 0 100%;font-weight:800;color:#8a1f1f}.pk button{min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #c23b3b;background:#fff;color:#8a1f1f;font:inherit;font-size:16px;font-weight:800}.pk button.on{background:#c23b3b;color:#fff}
+.caution{border:2.5px solid #e7a29b;background:#fff6f5}
 .golink{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:10px;border-radius:14px;background:#7a52c7;color:#fff;font-weight:900;font-size:20px;text-decoration:none}
 </style></head><body>
 <header class="hero"><div class="in">
@@ -127,6 +128,12 @@ table.rate{width:100%;border-collapse:collapse;font-size:17px}.rate th,.rate td{
     <div class="step"><span class="num">5</span><div>1~2분 기다리면 완성 → GIF를 <b>길게 누르고</b> <span class="k">⬇ 저장</span></div></div>
   </div>
   <div class="recipe">✍️ <b>누가</b> + <b>어디서</b> + <b>어떻게 움직이게</b> + “GIF를 만들어 줘”</div>
+  <div class="card caution"><b>⚠ GIF 만들 때 주의</b>
+    <div class="rule"><span class="dot" style="background:var(--red)">✕</span><div>등장인물·소품이 <b>너무 많으면</b> 뒤죽박죽돼요</div></div>
+    <div class="rule"><span class="dot" style="background:var(--red)">✕</span><div>움직일 대상이 <b>작고 희미하면</b> 움직임이 안 보여요</div></div>
+    <div class="rule"><span class="dot" style="background:var(--teal)">○</span><div>주인공 <b>하나</b>를 <b>크고 또렷하게</b> — “강아지 한 마리를 화면 가운데 크게”</div></div>
+    <p class="small">사진으로 만들 때도 한 명이 크게 나온 사진이 잘 움직여요</p>
+  </div>
   <div class="say"><span>“눈 내리는 마을에서 빨간 목도리를 한 강아지가 꼬리를 흔드는 GIF를 만들어 줘.”</span><button data-say="눈 내리는 마을에서 빨간 목도리를 한 강아지가 꼬리를 흔드는 GIF를 만들어 줘.">복사</button></div><div class="say"><span>“벚꽃 핀 공원에서 꽃잎이 천천히 흩날리는 GIF를 만들어 줘. 따뜻한 그림 느낌으로.”</span><button data-say="벚꽃 핀 공원에서 꽃잎이 천천히 흩날리는 GIF를 만들어 줘. 따뜻한 그림 느낌으로.">복사</button></div>
   <label class="f">내가 만들 GIF 직접 쓰기</label>
   <textarea class="save" id="myGif" placeholder="예: 우리 집 마당에서 고양이가 하품하는 GIF를 만들어 줘"></textarea>
