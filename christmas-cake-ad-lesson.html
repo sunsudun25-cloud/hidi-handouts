@@ -360,6 +360,37 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(-
   <div class="row" style="margin-top:18px"><button class="btn main" id="tileBtn">📓 노트북LM이 만들어요 ▶</button><span class="note">한 번에 10분쯤 걸려요</span></div>
 </div></section>
 
+<!-- 13-2 포스터를 소스로 -->
+<style>
+.src4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+@media(max-width:900px){.src4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sc4{position:relative;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:8px;align-content:start}
+.sc4 .no{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font:26px Jua,sans-serif;display:grid;place-items:center}
+.sc4 .scr{background:#fff;color:#1b2a3f;border:2px solid #1b2a3f;border-radius:10px;padding:8px;font-size:14px;display:grid;gap:6px;min-height:150px;align-content:start}
+.sc4 .scr .ui{padding:6px 8px;font-size:14px}
+.sc4 .scr .fileic{display:flex;gap:8px;align-items:center;background:#eef3fa;border-radius:8px;padding:6px 8px}
+.sc4 b.t{font-size:20px;line-height:1.35}
+.whatsrc{display:flex;gap:16px;align-items:center;background:var(--sky);border-radius:20px;padding:14px 20px;margin-bottom:16px}
+.whatsrc .e{font-size:46px;flex:none}
+</style>
+<section class="s"><div class="in">
+  <span class="tag b">B · 노트북LM 광고판</span>
+  <h2>만든 포스터를 다운로드해서 소스에 넣어요</h2>
+  <div class="whatsrc"><span class="e">🧺</span><div><b>소스가 뭐예요?</b> 노트북LM이 보고 만드는 <b>재료</b>예요. 내 포스터를 재료로 넣으면, 그 케이크로 광고판을 만들어요.</div></div>
+  <div class="src4" id="src4">
+    <div class="sc4 reveal"><span class="no">1</span><b class="t">제미나이 포스터 위에 마우스 → ⬇️ 다운로드</b>
+      <div class="scr"><div class="ui" style="height:92px;display:grid;place-items:center;font-size:40px;position:relative">🖼️<b class="ui hit" style="position:absolute;top:6px;right:6px;background:#fff;padding:0 6px;font-size:16px">⬇️</b></div></div></div>
+    <div class="sc4 reveal"><span class="no">2</span><b class="t">PC ‘다운로드’ 폴더에 저장돼요</b>
+      <div class="scr"><b>📁 다운로드</b><div class="fileic hit">🖼️ Gemini_Generated_Image.png</div><div class="fileic" style="opacity:.5">📄 다른 파일</div></div></div>
+    <div class="sc4 reveal"><span class="no">3</span><b class="t">노트북LM 새로 만들기 → 소스 추가 → ‘파일 업로드’ → 포스터 더블클릭</b>
+      <div class="scr"><b>소스 추가</b><div class="ui hit">📁 파일 업로드</div><div class="ui" style="opacity:.5">웹사이트</div><div class="ui" style="opacity:.5">복사한 텍스트</div></div></div>
+    <div class="sc4 reveal"><span class="no">4</span><b class="t">왼쪽 ‘소스’ 칸에 내 포스터가 보이면 성공 ✔</b>
+      <div class="scr"><b>소스</b><div class="fileic hit">☑ 🖼️ Gemini_Generated_Image</div><div style="font-size:30px;text-align:center">🎉</div></div></div>
+  </div>
+  <div class="row" style="margin-top:16px"><button class="btn main" data-reveal="src4">하나씩 보기 ▶</button></div>
+  <div class="tnote">소스는 <b>포스터 한 장만</b> 넣어요. 여러 장이면 장마다 다른 케이크가 섞여 나올 수 있어요. 다운로드한 파일 이름은 컴퓨터마다 다를 수 있어요. 학생이 파일을 못 찾으면 ‘다운로드’ 폴더에서 가장 최근 그림을 고르게 해 주세요.</div>
+</div></section>
+
 <!-- 14 B 따라 하기 -->
 <section class="s"><div class="in">
   <span class="tag b">B · 노트북LM 광고판</span>

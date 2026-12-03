@@ -141,7 +141,7 @@ const BOARDS=[['나무 받침','#a8743f','동그란 나무 받침'],['하얀 접
 const BGS=[['빨간색','#b3202e','#ffffff'],['초록색','#1f6b43','#ffffff'],['남색','#14274e','#ffffff'],['금빛 베이지','#e2c48d','#3a2410'],['흐릿한 트리와 불빛','bokeh','#ffffff']];
 const KEYS=['snowman cake','christmas cake design','christmas tree cake','눈사람 케이크','크리스마스 케이크 디자인'];
 
-const st={cafe:'구름 카페',shape:'round',cream:'하얀 생크림',fills:['딸기'],tops:['눈사람 인형'],sides:['크림 흘러내림','리본 띠'],board:'나무 받침',bg:'빨간색',name:'',nameEdited:false,useRef:false,saved:false};
+const st={cafe:'구름 카페',shape:'round',cream:'하얀 생크림',fills:['딸기'],tops:['눈사람 인형'],sides:['크림 흘러내림','리본 띠'],board:'나무 받침',bg:'빨간색',name:'',nameEdited:false,useRef:false,saved:false,added:false};
 const autoName=()=>{const pre={round:'',snowman:'눈사람 ',tree:'트리 ',box:'선물 상자 ',hat:'산타 모자 ',bear:'곰돌이 '}[st.shape];const t=st.shape==='round'&&st.tops[0]==='눈사람 인형'?'눈사람 ':'';return (pre||t)+(st.fills[0]||'')+' 케이크'};
 const cakeName=()=>(st.nameEdited&&st.name.trim())?st.name.trim():autoName();
 const cafe=()=>st.cafe||'우리 카페';
@@ -294,13 +294,19 @@ const STEPS=[
    <div class="sub">그림이 마음에 안 들면? 눌러서 복사 → 붙여 넣기</div>${fixBox(FIXA,'fa')}
    <p class="hint">모양이 아예 다르게 나오면 새 채팅에서 처음부터 다시 해요.</p>
   </div>`,on:()=>{copyBtn('cA','',promptA);bindFix('fa')}},
- {p:'B',t:'포스터 저장',h:()=>`<span class="n b">B-1</span><h2>내 포스터를 저장해요</h2><p class="hint">이 사진이 광고판 10장의 재료가 돼요.</p>
-  <ol class="steplist"><li><span class="k">1</span>제미나이 그림 위에 마우스를 올려요</li><li><span class="k">2</span>오른쪽 위 저장 ⬇️ 을 클릭해요</li><li><span class="k">3</span>‘다운로드’ 폴더에 저장돼요</li></ol>
-  <button class="tog" id="sv" aria-pressed="${st.saved}"><span class="bx">${st.saved?'✔':''}</span>포스터를 저장했어요</button>`,on:()=>{$('#sv').onclick=()=>{st.saved=!st.saved;show()}}},
- {p:'B',t:'노트북LM',h:()=>`<span class="n b">B-2</span><h2>노트북LM에 사진을 넣어요</h2>
-  <ol class="steplist"><li><span class="k">1</span>notebooklm.google.com 을 열어요</li><li><span class="k">2</span>‘새로 만들기’를 클릭해요</li><li><span class="k">3</span>‘파일 업로드’에서 저장한 포스터를 더블클릭해요</li><li><span class="k">4</span>오른쪽 ‘스튜디오’ → ‘슬라이드 자료’ 글자 말고 옆의 연필 ✏️ 을 클릭해요</li></ol>
-  <a class="golink" href="https://notebooklm.google.com/" target="_blank" rel="noopener">📓 노트북LM 열기</a>`},
- {p:'B',t:'광고판 주문서',h:()=>`<span class="n b">B-3</span><h2>📺 광고판 주문서를 붙여 넣어요</h2>
+ {p:'B',t:'포스터 다운로드',h:()=>`<span class="n b">B-1</span><h2>⬇️ 내 포스터를 다운로드해요</h2><p class="hint">이 포스터가 광고판 10장의 <b>재료(소스)</b>가 돼요.</p>
+  <ol class="steplist"><li><span class="k">1</span>제미나이에서 제일 마음에 드는 포스터를 골라요</li><li><span class="k">2</span>포스터 위에 마우스를 올려요</li><li><span class="k">3</span>오른쪽 위 ⬇️ 다운로드를 클릭해요</li><li><span class="k">4</span>PC의 ‘다운로드’ 폴더에 저장돼요 📁</li></ol>
+  <button class="tog" id="sv" aria-pressed="${st.saved}"><span class="bx">${st.saved?'✔':''}</span>포스터를 다운로드했어요</button>`,on:()=>{$('#sv').onclick=()=>{st.saved=!st.saved;show()}}},
+ {p:'B',t:'소스에 추가',h:()=>`<span class="n b">B-2</span><h2>🧺 포스터를 소스에 추가해요</h2>
+  <div class="ref">🧺 소스 = 노트북LM이 보고 만드는 재료</div>
+  <ol class="steplist"><li><span class="k">1</span>notebooklm.google.com 을 열어요</li><li><span class="k">2</span>‘새로 만들기’를 클릭해요</li><li><span class="k">3</span>소스 추가 창에서 ‘파일 업로드’를 클릭해요</li><li><span class="k">4</span>‘다운로드’ 폴더에서 내 포스터를 더블클릭해요</li></ol>
+  <a class="golink" href="https://notebooklm.google.com/" target="_blank" rel="noopener">📓 노트북LM 열기</a>
+  <p class="hint" style="margin-top:12px">포스터는 <b>한 장만</b> 넣어요.</p>
+  <button class="tog" id="ad" aria-pressed="${st.added}"><span class="bx">${st.added?'✔':''}</span>왼쪽 ‘소스’ 칸에 내 포스터가 보여요</button>`,on:()=>{$('#ad').onclick=()=>{st.added=!st.added;show()}}},
+ {p:'B',t:'슬라이드 연필',h:()=>`<span class="n b">B-3</span><h2>✏️ 슬라이드 자료 연필을 눌러요</h2>
+  <ol class="steplist"><li><span class="k">1</span>오른쪽 ‘스튜디오’ 칸을 봐요</li><li><span class="k">2</span>‘슬라이드 자료’ <b>글자는 누르지 말고</b></li><li><span class="k">3</span>옆에 있는 연필 ✏️ 을 클릭해요</li><li><span class="k">4</span>‘설명’을 쓰는 칸이 나와요</li></ol>
+  <div class="ref">⚠️ 글자를 누르면 바로 만들어져서 내 주문서가 안 들어가요</div>`},
+ {p:'B',t:'광고판 주문서',h:()=>`<span class="n b">B-4</span><h2>📺 광고판 주문서를 붙여 넣어요</h2>
   <div class="done-box">
    <button class="bigbtn" id="cB">📋 광고판 주문서 복사하기</button>
    <div class="how"><div><b>①</b>설명 칸 클릭</div><div><b>②</b><span class="key">Ctrl</span>+<span class="key">V</span></div><div><b>③</b>‘생성’ 클릭<br>10분쯤 기다려요</div></div>
@@ -308,7 +314,7 @@ const STEPS=[
    <div class="sub">이런 광고판이 나와요 (미리 보기)</div>
    <div class="mini" id="mini"></div><div class="mctl"><button id="m1">◀ 앞 장</button><button id="m2">다음 장 ▶</button></div>
   </div>`,on:()=>{copyBtn('cB','',promptB);mi=0;drawMini();$('#m1').onclick=()=>{mi=Math.max(0,mi-1);drawMini()};$('#m2').onclick=()=>{mi=Math.min(9,mi+1);drawMini()}}},
- {p:'B',t:'고치고 띄우기',h:()=>`<span class="n b">B-4</span><h2>고치고, 크게 띄워요</h2>
+ {p:'B',t:'고치고 띄우기',h:()=>`<span class="n b">B-5</span><h2>고치고, 크게 띄워요</h2>
   <ol class="steplist"><li><span class="k">1</span>10장을 넘기며 틀린 글자를 찾아요</li><li><span class="k">2</span>‘수정’ ✏️ 을 누르고, 고칠 장 아래 칸에 고칠 말을 붙여 넣어요</li><li><span class="k">3</span>고칠 장을 <b>다 적은 다음</b> ‘수정된 자료 생성’을 한 번만 눌러요</li><li><span class="k">4</span>‘슬라이드쇼’로 크게 띄워요 📺</li></ol>
   <div class="sub">고칠 말 (눌러서 복사)</div>${fixBox(FIXB,'fb')}
   <p class="big" style="font:26px Jua,sans-serif;margin-top:16px">🎤 “우리 카페 새 메뉴는 ${esc(cakeName())}예요!”</p>`,on:()=>bindFix('fb')}
@@ -321,7 +327,7 @@ function show(){
   const s=STEPS[cur];$('#q').innerHTML=s.h();
   if(s.pick)$('#q .grid').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;if(s.pick(+b.dataset.i)===false)return;show();drawPoster(1)};
   if(s.on)s.on();
-  let t='';STEPS.forEach((z,i)=>{if(i===0)t+='<span class="g">A 포스터</span>';if(z.p==='B'&&STEPS[i-1].p==='A')t+='<span class="g b">B 광고판</span>';t+=`<span class="c ${i===cur?'now':i<cur?'done':''}" title="${z.t}">${i<cur?'✔':(z.p==='A'?i+1:i-9)}</span>`});
+  let t='';STEPS.forEach((z,i)=>{if(i===0)t+='<span class="g">A 포스터</span>';if(z.p==='B'&&STEPS[i-1].p==='A')t+='<span class="g b">B 광고판</span>';t+=`<span class="c ${i===cur?'now':i<cur?'done':''}" title="${z.t}">${i<cur?'✔':(z.p==='A'?i+1:i-STEPS.findIndex(q=>q.p==='B')+1)}</span>`});
   $('#track').innerHTML=t;
   $('#cnt').innerHTML=`${s.p==='A'?'A 포스터':'B 광고판'}<br><small style="font-size:18px">${s.t}</small>`;
   $('#prev').disabled=cur===0;$('#next').textContent=cur===STEPS.length-1?'처음으로 ↺':(STEPS[cur+1].p!==s.p?'B로 가기 ▶':'다음 ▶');
