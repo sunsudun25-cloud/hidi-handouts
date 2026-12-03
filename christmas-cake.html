@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 크리스마스 케이크 광고</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정한 케이크 가게 주문서, 한 화면에 질문 하나
+   IDEA: 케이크 주문 카드 — 고를 때마다 옆 광고 포스터의 케이크가 바뀌고, 마지막엔 광고판 10장으로 이어짐
+   PICTURE: 오른쪽 세로 광고 포스터(배경·모양·크림·속·장식·받침·글자)가 실시간으로 그려짐
+   COLOUR and TYPE: 하얀 바탕+네이비 글자, 크리스마스 빨강·초록은 포인트 / Jua 제목 + Noto Sans KR
+   LAYOUT: 위 A·B 단계 표시, 왼쪽 질문, 오른쪽 포스터, 아래 큰 이전·다음 버튼 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a2e);--ink:light-dark(#0f2747,#eef4fb);--sky:light-dark(#e3f1ff,#15304f);--line:light-dark(#b9d6f2,#2a4a70);--card:light-dark(#f6faff,#112540);--red:#d7263d;--green:#1f7a4d;--gold:#e9b44c;--navy:#0f2747}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{padding:16px max(4vw,16px) 8px;max-width:1240px;margin:0 auto}
+.head h1{font-size:clamp(30px,4vw,44px);margin:0}
+.head h1 b{color:var(--red);font-weight:400}
+.track{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:4px;align-items:center}
+.track .g{flex:none;font:20px Jua,sans-serif;padding:4px 12px;border-radius:12px;color:#fff;background:var(--navy)}
+.track .g.b{background:var(--green);margin-left:8px}
+.track span.c{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:900;background:var(--sky);opacity:.6}
+.track span.c.done{opacity:1}
+.track span.c.now{background:var(--red);color:#fff;opacity:1;transform:scale(1.15)}
+</style>
+<header class="head">
+  <h1>🎄 나만의 <b>크리스마스 케이크</b> 광고 만들기</h1>
+  <div class="track" id="track"></div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.q{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,32px)}
+.q h2{font-size:clamp(30px,3.6vw,40px)}
+.q .n{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:2px 16px;font-size:18px;font-weight:700;margin-bottom:10px}
+.q .n.b{background:var(--green)}
+.hint{font-size:19px;opacity:.85;margin:0 0 14px}
+.ref{background:light-dark(#fff7e0,#33290f);border-radius:16px;padding:8px 14px;font-size:18px;font-weight:700;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pick{min-height:112px;border-radius:22px;border:3px solid var(--line);background:var(--bg);padding:10px 6px;font-weight:700;font-size:19px;display:grid;place-items:center;gap:2px;transition:transform .5s ease}
+.pick .e{font-size:44px;line-height:1}
+.pick .sw{width:60px;height:40px;border-radius:12px;border:2px solid rgba(0,0,0,.15)}
+.pick[aria-pressed=true]{border-color:var(--red);background:light-dark(#fff1f3,#3a1520);transform:translateY(-4px)}
+.pick[aria-pressed=true]::after{content:"✔ 골랐어요";font-size:15px;color:var(--red)}
+.inp{width:100%;font-size:30px;padding:14px 20px;border-radius:18px;border:3px solid var(--line);background:var(--bg);color:var(--ink);min-height:70px;font-family:Jua,sans-serif}
+.warn{min-height:32px;color:var(--red);font-weight:700;margin-top:8px}
+.sugg{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sugg button{min-height:52px;border-radius:14px;border:3px solid var(--line);background:var(--bg);padding:4px 16px;font-weight:700;font-size:19px}
+.sugg button.ok{border-color:var(--green);background:light-dark(#eaf7ef,#12301f)}
+.sub{font:24px Jua,sans-serif;margin:16px 0 8px}
+.steplist{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+.steplist li{display:flex;gap:14px;align-items:center;background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700}
+.steplist .k{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:24px Jua,sans-serif}
+.key{display:inline-block;border:2px solid var(--ink);border-bottom-width:5px;border-radius:10px;padding:0 10px;font-weight:900;font-size:19px}
+.tog{display:flex;gap:12px;align-items:center;min-height:64px;border-radius:18px;border:3px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:700;width:100%;text-align:left}
+.tog[aria-pressed=true]{border-color:var(--green);background:light-dark(#eaf7ef,#12301f)}
+.tog .bx{flex:none;width:34px;height:34px;border-radius:8px;border:3px solid currentColor;display:grid;place-items:center}
+</style>
+<main class="wrap">
+  <section class="q" id="q" aria-live="polite"></section>
+
+  <style>
+  .post{position:sticky;top:12px}
+  .post svg{width:min(100%,400px,calc((100dvh - 250px) * .667));min-width:220px;display:block;margin:0 auto;border-radius:20px;box-shadow:0 18px 40px rgba(15,39,71,.25)}
+  .post svg.pop{animation:pop .6s ease}
+  @keyframes pop{40%{transform:scale(1.03)}}
+  .post p{text-align:center;font-size:17px;opacity:.8;margin:8px 0 0}
+  </style>
+  <aside class="post">
+    <svg id="poster" viewBox="0 0 300 450" role="img" aria-label="내가 만든 케이크 광고 미리 보기"></svg>
+    <p>미리 보기 그림이에요. 진짜 사진은 제미나이가 만들어요.</p>
+  </aside>
+</main>
+
+<style>
+.done-box{display:grid;gap:14px}
+.prompt{white-space:pre-wrap;background:light-dark(#0f2747,#06101e);color:#fff;border-radius:20px;padding:20px 22px;font-size:18px;line-height:1.7;margin:8px 0 0;max-height:420px;overflow:auto}
+.prompt .v{color:#ffd76a;font-weight:700}
+.bigbtn{min-height:72px;border-radius:20px;border:0;background:var(--red);color:#fff;font:28px Jua,sans-serif;padding:8px 24px;width:100%}
+.bigbtn.ok{background:var(--green)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{background:var(--sky);border-radius:18px;padding:12px;text-align:center;font-weight:700;font-size:19px}
+.how b{display:block;font:30px Jua,sans-serif}
+.golink{display:block;text-align:center;min-height:64px;line-height:58px;border-radius:20px;border:3px solid var(--navy);color:var(--ink);font-weight:900;text-decoration:none}
+.fixes{display:grid;gap:10px}
+.fixes button{text-align:left;min-height:64px;border-radius:16px;border:3px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:700;font-size:19px}
+.fixes button.ok{border-color:var(--green);background:light-dark(#eaf7ef,#12301f)}
+details summary{font-weight:700;cursor:pointer;min-height:44px}
+.mini{position:relative;aspect-ratio:16/9;border:10px solid #1b2a3f;border-radius:16px;background:#0f2747;color:#fff;overflow:hidden}
+.mini .sc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;transition:opacity .6s ease}
+.mini .sc.on{opacity:1}
+.mini .e{font-size:clamp(44px,7vw,72px);line-height:1}
+.mini .t{font:clamp(20px,2.8vw,30px) Jua,sans-serif;margin-top:6px;padding:0 10px}
+.mini .num{position:absolute;top:6px;left:10px;font-size:16px;opacity:.8}
+.mctl{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.mctl button{min-height:56px;border-radius:16px;border:3px solid var(--navy);background:var(--bg);padding:4px 18px;font-weight:700}
+</style>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,14px);background:var(--bg);border-top:3px solid var(--line)}
+.nav button{min-height:66px;min-width:150px;border-radius:20px;font-weight:900;font-size:24px;border:3px solid var(--navy);background:var(--bg)}
+.nav #next{background:var(--navy);color:#fff}
+.nav button:disabled{opacity:.35}
+.cnt{font:24px Jua,sans-serif;text-align:center}
+@media(max-width:480px){.nav button{min-width:108px;font-size:20px}}
+</style>
+<nav class="nav">
+  <button id="prev">◀ 이전</button>
+  <span class="cnt" id="cnt"></span>
+  <button id="next">다음 ▶</button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>h.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+
+const SHAPES=[['round','동그란','🎂','동그란 모양'],['snowman','눈사람','⛄','눈사람 모양'],['tree','트리','🎄','크리스마스 트리 모양'],['box','선물 상자','🎁','선물 상자 모양'],['hat','산타 모자','🎅','산타 모자 모양'],['bear','곰돌이','🧸','곰돌이 얼굴 모양']];
+const CREAMS=[['하얀 생크림','#fbf7f0','하얀 생크림'],['초코 크림','#6b4128','진한 초코 크림'],['딸기 크림','#f6b6c4','분홍 딸기 크림'],['녹차 크림','#a9c98a','연두색 녹차 크림']];
+const FILLS=[['딸기','🍓','#e63946'],['초코','🍫','#5a3825'],['블루베리','🫐','#3d4ba8'],['바나나','🍌','#f4d35e'],['귤','🍊','#f08a24'],['크림치즈','🧀','#fff1b8']];
+const TOPS=[['눈사람 인형','⛄'],['산타 인형','🎅'],['작은 트리','🎄'],['별','⭐'],['쿠키','🍪'],['사탕','🍬'],['체리','🍒'],['금가루','✨']];
+const SIDES=[['크림 흘러내림','🍦','위 가장자리에 하얀 크림이 흘러내리는 모양'],['눈꽃 무늬','❄️','빨간 눈꽃 무늬'],['체크 무늬','🧣','빨간 체크 무늬'],['잎과 열매','🌿','초록 잎과 빨간 열매로 둘러 장식'],['금색 구슬','🟡','작은 금색 구슬 장식'],['리본 띠','🎀','아래쪽에 빨간 리본 띠']];
+const BOARDS=[['나무 받침','#a8743f','동그란 나무 받침'],['하얀 접시','#ffffff','하얀 접시'],['금색 받침','#e0b553','반짝이는 금색 받침']];
+const BGS=[['빨간색','#b3202e','#ffffff'],['초록색','#1f6b43','#ffffff'],['남색','#14274e','#ffffff'],['금빛 베이지','#e2c48d','#3a2410'],['흐릿한 트리와 불빛','bokeh','#ffffff']];
+const KEYS=['snowman cake','christmas cake design','christmas tree cake','눈사람 케이크','크리스마스 케이크 디자인'];
+
+const st={cafe:'구름 카페',shape:'round',cream:'하얀 생크림',fills:['딸기'],tops:['눈사람 인형'],sides:['크림 흘러내림','리본 띠'],board:'나무 받침',bg:'빨간색',name:'',nameEdited:false,useRef:false,saved:false};
+const autoName=()=>{const pre={round:'',snowman:'눈사람 ',tree:'트리 ',box:'선물 상자 ',hat:'산타 모자 ',bear:'곰돌이 '}[st.shape];const t=st.shape==='round'&&st.tops[0]==='눈사람 인형'?'눈사람 ':'';return (pre||t)+(st.fills[0]||'')+' 케이크'};
+const cakeName=()=>(st.nameEdited&&st.name.trim())?st.name.trim():autoName();
+const cafe=()=>st.cafe||'우리 카페';
+
+/* ---------- 포스터 그림 ---------- */
+const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);const f=c=>Math.max(0,Math.min(255,Math.round(c*a)));return '#'+[n>>16,(n>>8)&255,n&255].map(c=>f(c).toString(16).padStart(2,'0')).join('')};
+function body(c){
+  switch(st.shape){
+   case 'round':return{g:`<rect x="85" y="215" width="130" height="80"/><ellipse cx="150" cy="295" rx="65" ry="16"/><ellipse cx="150" cy="215" rx="65" ry="16"/>`,b:[85,200,130,111],top:192,deco:`<ellipse cx="150" cy="215" rx="65" ry="16" fill="${shade(c,1.04)}"/>`};
+   case 'snowman':return{g:`<circle cx="145" cy="262" r="48"/><circle cx="145" cy="190" r="32"/>`,b:[97,158,96,152],top:150,deco:`<rect x="118" y="214" width="54" height="12" rx="5" fill="#c62f3a"/><circle cx="135" cy="185" r="3" fill="#2b1a10"/><circle cx="155" cy="185" r="3" fill="#2b1a10"/><polygon points="145,192 145,198 160,195" fill="#f08a24"/>`};
+   case 'tree':return{g:`<polygon points="150,150 95,300 205,300"/>`,b:[95,150,110,150],top:142,deco:''};
+   case 'box':return{g:`<rect x="90" y="205" width="120" height="95" rx="6"/>`,b:[90,205,120,95],top:176,deco:`<rect x="142" y="205" width="16" height="95" fill="#c62f3a"/><path d="M150 205 q-24 -26 -32 -6 q8 10 32 6 q24 4 32 -6 q-8 -20 -32 6z" fill="#c62f3a"/>`};
+   case 'hat':return{g:`<polygon points="150,160 95,290 205,290"/>`,b:[95,160,110,130],top:136,deco:`<rect x="88" y="282" width="124" height="20" rx="10" fill="#ffffff"/><circle cx="150" cy="158" r="12" fill="#ffffff"/>`};
+   case 'bear':return{g:`<circle cx="108" cy="198" r="20"/><circle cx="192" cy="198" r="20"/><circle cx="150" cy="250" r="58"/>`,b:[88,178,124,130],top:166,deco:`<ellipse cx="150" cy="270" rx="24" ry="17" fill="${shade(c,1.08)}"/><circle cx="130" cy="240" r="4" fill="#2b1a10"/><circle cx="170" cy="240" r="4" fill="#2b1a10"/><ellipse cx="150" cy="264" rx="7" ry="5" fill="#2b1a10"/>`};
+  }
+}
+function cakeSVG(){
+  const c=CREAMS.find(x=>x[0]===st.cream)[1];
+  const B=body(c),[x,y,w,h]=B.b;
+  const has=n=>st.sides.includes(n);
+  let o='';
+  if(has('체크 무늬'))o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#chk)"/>`;
+  if(has('눈꽃 무늬'))for(let r=0;r<4;r++)for(let k=0;k<4;k++)o+=`<text x="${x+12+k*w/4}" y="${y+26+r*h/4}" font-size="12" fill="#c62f3a">❄</text>`;
+  if(has('크림 흘러내림')){let p=`M${x} ${y} H${x+w} V${y+16}`;for(let i=6;i>=0;i--){const xx=x+i*w/6;p+=` Q${xx+w/12} ${y+(i%2?34:22)} ${xx} ${y+16}`}o+=`<path d="${p}Z" fill="#ffffff"/>`}
+  if(has('금색 구슬'))for(let k=0;k<9;k++)o+=`<circle cx="${x+8+k*(w-16)/8}" cy="${y+h-26}" r="3.5" fill="#e9b44c"/>`;
+  if(has('리본 띠'))o+=`<rect x="${x}" y="${y+h-20}" width="${w}" height="12" fill="#c62f3a"/>`;
+  let leaves='';
+  if(has('잎과 열매'))for(let k=0;k<7;k++){const lx=x+10+k*(w-20)/6,ly=st.shape==='round'?215+Math.sin(k/6*Math.PI)*-2:y+8;leaves+=`<ellipse cx="${lx-5}" cy="${ly}" rx="7" ry="3.5" fill="#2e8b57" transform="rotate(-25 ${lx-5} ${ly})"/><circle cx="${lx+3}" cy="${ly-1}" r="3" fill="#d7263d"/>`}
+  const f=st.fills.map(n=>FILLS.find(z=>z[0]===n)[2]);if(!f.length)f.push('#f3e3c0');
+  const L=[];for(let i=0;i<5;i++)L.push(i%2?f[(i>>1)%f.length]:'#f1d29a');
+  const slice=`<g transform="translate(212 254)"><path d="M0 0 L46 10 L46 48 L0 38 Z" fill="${c}"/>${L.map((col,i)=>`<path d="M0 ${4+i*7} L46 ${14+i*7} L46 ${20+i*7} L0 ${10+i*7}Z" fill="${col}"/>`).join('')}<path d="M0 0 L46 10 L54 4 L8 -6Z" fill="${shade(c,1.05)}"/></g><path d="M200 314 l48 -6" stroke="#c9ced6" stroke-width="4" stroke-linecap="round"/>`;
+  const bc=BOARDS.find(z=>z[0]===st.board)[1];
+  const tops=st.tops.map(n=>TOPS.find(z=>z[0]===n)[1]);
+  const tx=tops.map((e,i)=>`<text x="${150+(i-(tops.length-1)/2)*36}" y="${B.top}" text-anchor="middle" font-size="${i===0&&tops.length<3?32:26}">${e}</text>`).join('');
+  return `<defs><clipPath id="cb">${B.g}</clipPath><pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="none"/><rect width="16" height="6" fill="#c62f3a" opacity=".55"/><rect width="6" height="16" fill="#c62f3a" opacity=".45"/></pattern></defs>
+  <ellipse cx="158" cy="314" rx="114" ry="20" fill="${shade(bc,.85)}"/><ellipse cx="158" cy="309" rx="106" ry="15" fill="${bc}"/>
+  <g fill="${c}">${B.g}</g><g clip-path="url(#cb)">${B.deco}${o}</g>${leaves}${slice}${tx}`;
+}
+function drawPoster(pop){
+  const [,bc,tc]=BGS.find(z=>z[0]===st.bg);
+  const bg=bc==='bokeh'
+   ?`<defs><filter id="bl"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a3d"/><stop offset="1" stop-color="#4a2a1c"/></linearGradient></defs><rect width="300" height="450" fill="url(#bk)"/><g filter="url(#bl)"><polygon points="40,330 75,190 110,330" fill="#1f5c3a"/><polygon points="200,330 245,170 290,330" fill="#1f5c3a"/>${[[60,150,'#ffd36b'],[250,120,'#ffb347'],[30,240,'#ffe39a'],[270,250,'#ffd36b'],[130,140,'#ff9d6b'],[180,200,'#ffe39a']].map(([a,b,col])=>`<circle cx="${a}" cy="${b}" r="12" fill="${col}" opacity=".8"/>`).join('')}</g>`
+   :`<rect width="300" height="450" fill="${bc}"/>`+[[40,130],[262,118],[56,252],[254,206],[262,320],[80,170]].map(([a,b])=>`<text x="${a}" y="${b}" font-size="14" fill="${tc}" opacity=".45">❄</text>`).join('');
+  $('#poster').innerHTML=`${bg}
+  <text x="150" y="58" text-anchor="middle" font-family="Jua,sans-serif" font-size="38" fill="${tc}">크리스마스</text>
+  <text x="150" y="102" text-anchor="middle" font-family="Jua,sans-serif" font-size="38" fill="${tc}">새 메뉴!</text>
+  ${cakeSVG()}
+  <text x="150" y="364" text-anchor="middle" font-family="Jua,sans-serif" font-size="25" fill="${tc}">${esc(cakeName())}</text>
+  <rect y="392" width="300" height="58" fill="#ffffff"/>
+  <text x="150" y="430" text-anchor="middle" font-family="Jua,sans-serif" font-size="26" fill="#333">${esc(cafe())}</text>`;
+  if(pop){const s=$('#poster');s.classList.remove('pop');void s.getBoundingClientRect();s.classList.add('pop')}
+}
+
+/* ---------- 주문서(프롬프트) ---------- */
+const v=t=>`<span class="v">${esc(t)}</span>`;
+const promptA=()=>{
+  const sh=SHAPES.find(z=>z[0]===st.shape)[3],cr=CREAMS.find(z=>z[0]===st.cream)[2],bd=BOARDS.find(z=>z[0]===st.board)[2];
+  const sides=st.sides.map(n=>SIDES.find(z=>z[0]===n)[2]);
+  const bg=st.bg==='흐릿한 트리와 불빛'?`- 뒤에 크리스마스 트리와 반짝이는 불빛, 흐릿하게
+- 따뜻한 노란빛`:`- ${v(st.bg)} 한 가지 색, 아무것도 없이 깔끔하게
+- 눈송이와 반짝이 조금만`;
+  return `${st.useRef?'올린 사진의 케이크를 참고해서 ':''}카페 신메뉴 광고 포스터를 만들어 주세요.
+세로 포스터 모양으로 만들어 주세요.
+
+[케이크]
+- 케이크 이름: ${v(cakeName())}
+- 모양: ${v(sh)} 크리스마스 케이크
+- 겉: ${v(cr)}
+- 속 재료: ${v(st.fills.join(', ')||'부드러운 크림')}
+- 맨 위 장식: ${v(st.tops.join(', ')||'눈꽃')}${sides.length?`
+- 옆 장식: ${v(sides.join(', '))}`:''}
+- 받침: ${v(bd)}
+- 장난감 말고, 진짜 맛있어 보이는 케이크 사진처럼
+- 폭신한 크림, 촉촉한 빵
+- 한 조각을 잘라서 속 재료가 보이게
+- 포크로 한 입 뜬 모습
+- 따뜻한 빛, 반짝이는 윤기
+- 케이크가 화면의 절반 이상, 가운데에 크게
+
+[배경]
+${bg}
+
+[글자] 아래 3개만, 글자 그대로 정확하게
+- 맨 위 큰 글자: 크리스마스 새 메뉴!
+- 케이크 바로 아래: ${v(cakeName())}
+- 맨 아래 하얀 띠 안에: ${v(cafe())}
+
+다른 글자는 절대 넣지 마세요.`};
+const promptB=()=>`소스 사진 속 케이크로 카페 광고판 10장을 만들어 주세요.
+모든 장에 소스 사진 속 케이크를 똑같은 모양으로 넣어 주세요.
+카페 이름: ${v(cafe())}
+케이크 이름: ${v(cakeName())}
+
+1장: 눈이 펑펑 오는 크리스마스 밤거리
+2장: 반짝반짝 빛나는 ${v(cafe())}
+3장: "크리스마스 새 메뉴가 나왔어요!"
+4장: "${v(cakeName())} 짜잔!" 케이크를 크게
+5장: 케이크를 가까이서, ${v(st.tops.join(', ')||'장식')} 자세히
+6장: 케이크를 잘라서 속에 ${v(st.fills.join(', ')||'크림')}
+7장: 한 입 먹고 웃는 사람
+8장: 친구, 가족과 함께 먹어요
+9장: 트리 앞에서 "메리 크리스마스!"
+10장: "${v(cafe())}에서 만나요!"
+
+[광고판 규칙]
+- 진짜 사진처럼 선명하게, 따뜻한 빛
+- 한 장에 글자는 한 줄만, 크고 굵게, 정확하게
+- 모든 글자는 한국어로
+- 시키지 않은 글자는 넣지 않기`;
+const scenes=()=>{const e=SHAPES.find(z=>z[0]===st.shape)[2];return[['🌨️','눈 오는 밤거리'],['✨🏠✨','반짝반짝 '+cafe()],['📣','크리스마스 새 메뉴가 나왔어요!'],[e,cakeName()+' 짜잔!'],[e+'🔍','가까이서 자세히'],['🔪'+(FILLS.find(z=>z[0]===st.fills[0])||['','🍰'])[1],'속까지 맛있어요'],['😋','한 입 먹고 방긋'],['👨‍👩‍👧','함께 먹어요'],['🎄','메리 크리스마스!'],['📍',cafe()+'에서 만나요!']]};
+
+const FIXA=['케이크가 장난감 같아요. 진짜 맛있어 보이게 해 주세요. 글자와 배경은 그대로 두세요.','케이크를 더 크게 해 주세요. 글자와 배경은 그대로 두세요.','글자가 틀렸어요. 글자를 정확하게 다시 써 주세요.','시키지 않은 글자는 지워 주세요.','속 재료가 더 잘 보이게 잘린 조각을 앞으로 보여 주세요.'];
+const FIXB=['케이크를 소스 사진과 똑같은 모양으로 바꿔 주세요.','글자가 틀렸어요. 글자를 정확하게 고쳐 주세요.','시키지 않은 글자는 지워 주세요.','사람이 더 즐겁게 웃으며 먹게 해 주세요.','케이크를 더 크게, 가운데에 넣어 주세요.'];
+
+/* ---------- 단계 ---------- */
+const grid=(list,sel,rd,cls='')=>`<div class="grid ${cls}">${list.map((z,i)=>`<button class="pick" data-i="${i}" aria-pressed="${sel(z)}">${rd(z)}</button>`).join('')}</div>`;
+const em=z=>`<span class="e">${z[1]}</span>${z[0]}`, sw=z=>`<span class="sw" style="background:${z[1]==='bokeh'?'radial-gradient(circle at 30% 40%,#ffd36b 0 18%,transparent 19%),radial-gradient(circle at 70% 60%,#ffb347 0 16%,transparent 17%),#2a2f3d':z[1]}"></span>${z[0]}`;
+const REF='<div class="ref">👀 찾은 참고 사진을 보면서 골라요</div>';
+const fixBox=(arr,id)=>`<div class="fixes" id="${id}">${arr.map(z=>`<button>💬 ${esc(z)}</button>`).join('')}</div>`;
+const bindFix=id=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;copy(b.textContent.replace('💬 ',''),()=>{$$('#'+id+' button').forEach(z=>z.classList.remove('ok'));b.classList.add('ok')})}};
+const copyBtn=(id,label,fn)=>{$('#'+id).onclick=e=>copy(plain(fn()),()=>{const b=e.currentTarget||e.target;b.textContent='✔ 복사했어요!';b.classList.add('ok')})};
+let mi=0;
+const drawMini=()=>{const sc=scenes();$('#mini').innerHTML=sc.map((s,i)=>`<div class="sc${i===mi?' on':''}"><span class="num">${i+1} / 10</span><div><div class="e">${s[0]}</div><div class="t">${esc(s[1])}</div></div></div>`).join('')};
+
+const STEPS=[
+ {p:'A',t:'카페 이름',h:()=>`<span class="n">A-1</span><h2>우리 카페 이름은?</h2><p class="hint">짧고 부르기 쉬운 이름이 좋아요.</p><input class="inp" id="cafe" maxlength="10" value="${esc(st.cafe)}" autocomplete="off"><div class="sugg" id="cs">${['구름 카페','하늘 카페','별빛 카페','눈송이 카페'].map(z=>`<button data-n="${z}">${z}</button>`).join('')}</div>`,
+  on:()=>{$('#cafe').oninput=e=>{st.cafe=e.target.value.trim();drawPoster()};$('#cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cafe=b.dataset.n;$('#cafe').value=st.cafe;drawPoster(1)}}},
+ {p:'A',t:'참고 사진',h:()=>`<span class="n">A-2</span><h2>참고 사진을 찾아요</h2><p class="hint">핀터레스트나 구글 이미지에서 마음에 드는 케이크 사진을 찾아요.</p>
+  <div class="sub">① 검색어 (누르면 복사돼요)</div><div class="sugg" id="ks">${KEYS.map(z=>`<button>${z}</button>`).join('')}</div>
+  <p class="hint" style="margin-top:12px">영어로 검색하면 사진이 더 많이 나와요. 비슷한 사진을 더 보려면 사진의 <b>Google 렌즈</b> 버튼을 눌러요.</p>
+  <div class="sub">② 찾은 사진을 제미나이에 같이 올릴까요?</div>
+  <button class="tog" id="ur" aria-pressed="${st.useRef}"><span class="bx">${st.useRef?'✔':''}</span>네, 사진을 저장해서 제미나이에 같이 올릴래요</button>
+  <p class="hint" style="margin-top:10px">사진은 아이디어만 얻어요. 광고에는 AI로 새로 만든 그림을 써요.</p>`,
+  on:()=>{$('#ks').onclick=e=>{const b=e.target.closest('button');if(!b)return;copy(b.textContent,()=>{$$('#ks button').forEach(z=>z.classList.remove('ok'));b.classList.add('ok')})};$('#ur').onclick=()=>{st.useRef=!st.useRef;show()}}},
+ {p:'A',t:'모양',h:()=>`<span class="n">A-3</span><h2>케이크 모양은?</h2>${REF}<p class="hint">하나만 골라요.</p>`+grid(SHAPES,z=>z[0]===st.shape,z=>`<span class="e">${z[2]}</span>${z[1]}`),pick:i=>{st.shape=SHAPES[i][0]}},
+ {p:'A',t:'크림',h:()=>`<span class="n">A-4</span><h2>겉에 바를 크림은?</h2>${REF}<p class="hint">하나만 골라요.</p>`+grid(CREAMS,z=>z[0]===st.cream,sw,'four'),pick:i=>{st.cream=CREAMS[i][0]}},
+ {p:'A',t:'속 재료',h:()=>`<span class="n">A-5</span><h2>케이크 속에 넣을 것은?</h2><p class="hint">2개까지 골라요. 잘랐을 때 보여요!</p>`+grid(FILLS,z=>st.fills.includes(z[0]),em)+'<div class="warn" id="warn"></div>',pick:i=>toggle(st.fills,FILLS[i][0],2)},
+ {p:'A',t:'위 장식',h:()=>`<span class="n">A-6</span><h2>케이크 맨 위 장식은?</h2>${REF}<p class="hint">3개까지 골라요.</p>`+grid(TOPS,z=>st.tops.includes(z[0]),em,'four')+'<div class="warn" id="warn"></div>',pick:i=>toggle(st.tops,TOPS[i][0],3)},
+ {p:'A',t:'옆 장식',h:()=>`<span class="n">A-7</span><h2>케이크 옆 장식은?</h2>${REF}<p class="hint">3개까지 골라요.</p>`+grid(SIDES,z=>st.sides.includes(z[0]),em)+'<div class="warn" id="warn"></div>',pick:i=>toggle(st.sides,SIDES[i][0],3)},
+ {p:'A',t:'받침·배경',h:()=>`<span class="n">A-8</span><h2>받침과 배경은?</h2>${REF}<div class="sub">케이크 받침</div>`+grid(BOARDS,z=>z[0]===st.board,z=>`<span class="sw" style="background:${z[1]}"></span>${z[0]}`).replace(/class="grid /,'class="grid gb ')+`<div class="sub">광고 배경</div>`+grid(BGS,z=>z[0]===st.bg,sw).replace(/class="grid /,'class="grid gg '),
+  on:()=>{$('.gb').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;st.board=BOARDS[+b.dataset.i][0];show();drawPoster(1)};$('.gg').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;st.bg=BGS[+b.dataset.i][0];show();drawPoster(1)}}},
+ {p:'A',t:'케이크 이름',h:()=>`<span class="n">A-9</span><h2>케이크 이름을 지어요</h2><p class="hint">그대로 써도 되고, 바꿔도 돼요.</p><input class="inp" id="cname" maxlength="14" value="${esc(cakeName())}" autocomplete="off"><div class="sugg"><button id="reName">처음 이름으로 ↺</button></div>`,
+  on:()=>{$('#cname').oninput=e=>{st.name=e.target.value;st.nameEdited=true;drawPoster()};$('#reName').onclick=()=>{st.nameEdited=false;st.name='';$('#cname').value=autoName();drawPoster(1)}}},
+ {p:'A',t:'포스터 완성',h:()=>`<span class="n">A-10</span><h2>🎉 포스터 주문서 완성!</h2>
+  <div class="done-box">
+   <button class="bigbtn" id="cA">📋 포스터 주문서 복사하기</button>
+   <div class="how"><div><b>①</b>제미나이 새 채팅${st.useRef?'<br>＋로 참고 사진 올리기':''}</div><div><b>②</b>입력창 클릭<br><span class="key">Ctrl</span>+<span class="key">V</span></div><div><b>③</b><span class="key">Enter</span></div></div>
+   <a class="golink" href="https://gemini.google.com/app" target="_blank" rel="noopener">✦ 제미나이 열기 (gemini.google.com)</a>
+   <details><summary>복사되는 글 보기</summary><pre class="prompt">${promptA()}</pre></details>
+   <div class="sub">그림이 마음에 안 들면? 눌러서 복사 → 붙여 넣기</div>${fixBox(FIXA,'fa')}
+   <p class="hint">모양이 아예 다르게 나오면 새 채팅에서 처음부터 다시 해요.</p>
+  </div>`,on:()=>{copyBtn('cA','',promptA);bindFix('fa')}},
+ {p:'B',t:'포스터 저장',h:()=>`<span class="n b">B-1</span><h2>내 포스터를 저장해요</h2><p class="hint">이 사진이 광고판 10장의 재료가 돼요.</p>
+  <ol class="steplist"><li><span class="k">1</span>제미나이 그림 위에 마우스를 올려요</li><li><span class="k">2</span>오른쪽 위 저장 ⬇️ 을 클릭해요</li><li><span class="k">3</span>‘다운로드’ 폴더에 저장돼요</li></ol>
+  <button class="tog" id="sv" aria-pressed="${st.saved}"><span class="bx">${st.saved?'✔':''}</span>포스터를 저장했어요</button>`,on:()=>{$('#sv').onclick=()=>{st.saved=!st.saved;show()}}},
+ {p:'B',t:'노트북LM',h:()=>`<span class="n b">B-2</span><h2>노트북LM에 사진을 넣어요</h2>
+  <ol class="steplist"><li><span class="k">1</span>notebooklm.google.com 을 열어요</li><li><span class="k">2</span>‘새로 만들기’를 클릭해요</li><li><span class="k">3</span>‘파일 업로드’에서 저장한 포스터를 더블클릭해요</li><li><span class="k">4</span>오른쪽 ‘스튜디오’ → ‘슬라이드 자료’ 글자 말고 옆의 연필 ✏️ 을 클릭해요</li></ol>
+  <a class="golink" href="https://notebooklm.google.com/" target="_blank" rel="noopener">📓 노트북LM 열기</a>`},
+ {p:'B',t:'광고판 주문서',h:()=>`<span class="n b">B-3</span><h2>📺 광고판 주문서를 붙여 넣어요</h2>
+  <div class="done-box">
+   <button class="bigbtn" id="cB">📋 광고판 주문서 복사하기</button>
+   <div class="how"><div><b>①</b>설명 칸 클릭</div><div><b>②</b><span class="key">Ctrl</span>+<span class="key">V</span></div><div><b>③</b>‘생성’ 클릭<br>10분쯤 기다려요</div></div>
+   <details><summary>복사되는 글 보기</summary><pre class="prompt">${promptB()}</pre></details>
+   <div class="sub">이런 광고판이 나와요 (미리 보기)</div>
+   <div class="mini" id="mini"></div><div class="mctl"><button id="m1">◀ 앞 장</button><button id="m2">다음 장 ▶</button></div>
+  </div>`,on:()=>{copyBtn('cB','',promptB);mi=0;drawMini();$('#m1').onclick=()=>{mi=Math.max(0,mi-1);drawMini()};$('#m2').onclick=()=>{mi=Math.min(9,mi+1);drawMini()}}},
+ {p:'B',t:'고치고 띄우기',h:()=>`<span class="n b">B-4</span><h2>고치고, 크게 띄워요</h2>
+  <ol class="steplist"><li><span class="k">1</span>10장을 넘기며 틀린 글자를 찾아요</li><li><span class="k">2</span>‘수정’ ✏️ 을 누르고, 고칠 장 아래 칸에 고칠 말을 붙여 넣어요</li><li><span class="k">3</span>고칠 장을 <b>다 적은 다음</b> ‘수정된 자료 생성’을 한 번만 눌러요</li><li><span class="k">4</span>‘슬라이드쇼’로 크게 띄워요 📺</li></ol>
+  <div class="sub">고칠 말 (눌러서 복사)</div>${fixBox(FIXB,'fb')}
+  <p class="big" style="font:26px Jua,sans-serif;margin-top:16px">🎤 “우리 카페 새 메뉴는 ${esc(cakeName())}예요!”</p>`,on:()=>bindFix('fb')}
+];
+
+function toggle(arr,val,max){const i=arr.indexOf(val);if(i>-1){arr.splice(i,1);return}if(arr.length>=max){const w=$('#warn');if(w)w.textContent=`${max}개까지만 고를 수 있어요. 하나를 먼저 빼요.`;return false}arr.push(val)}
+
+let cur=0;
+function show(){
+  const s=STEPS[cur];$('#q').innerHTML=s.h();
+  if(s.pick)$('#q .grid').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;if(s.pick(+b.dataset.i)===false)return;show();drawPoster(1)};
+  if(s.on)s.on();
+  let t='';STEPS.forEach((z,i)=>{if(i===0)t+='<span class="g">A 포스터</span>';if(z.p==='B'&&STEPS[i-1].p==='A')t+='<span class="g b">B 광고판</span>';t+=`<span class="c ${i===cur?'now':i<cur?'done':''}" title="${z.t}">${i<cur?'✔':(z.p==='A'?i+1:i-9)}</span>`});
+  $('#track').innerHTML=t;
+  $('#cnt').innerHTML=`${s.p==='A'?'A 포스터':'B 광고판'}<br><small style="font-size:18px">${s.t}</small>`;
+  $('#prev').disabled=cur===0;$('#next').textContent=cur===STEPS.length-1?'처음으로 ↺':(STEPS[cur+1].p!==s.p?'B로 가기 ▶':'다음 ▶');
+}
+$('#prev').onclick=()=>{if(cur>0){cur--;show();scrollTo({top:0})}};
+$('#next').onclick=()=>{cur=cur===STEPS.length-1?0:cur+1;show();scrollTo({top:0})};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft'&&cur>0)$('#prev').click()});
+
+async function copy(text,done){try{await navigator.clipboard.writeText(text);done()}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(_){}ta.remove()}}
+
+show();drawPoster();
+}
+</script>
+</body>
+</html>
