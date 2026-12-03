@@ -139,9 +139,13 @@ const TOPS=[['눈사람 인형','⛄'],['산타 인형','🎅'],['작은 트리'
 const SIDES=[['크림 흘러내림','🍦','위 가장자리에 하얀 크림이 흘러내리는 모양'],['눈꽃 무늬','❄️','빨간 눈꽃 무늬'],['체크 무늬','🧣','빨간 체크 무늬'],['잎과 열매','🌿','초록 잎과 빨간 열매로 둘러 장식'],['금색 구슬','🟡','작은 금색 구슬 장식'],['리본 띠','🎀','아래쪽에 빨간 리본 띠']];
 const BOARDS=[['나무 받침','#a8743f','동그란 나무 받침'],['하얀 접시','#ffffff','하얀 접시'],['금색 받침','#e0b553','반짝이는 금색 받침']];
 const BGS=[['빨간색','#b3202e','#ffffff'],['초록색','#1f6b43','#ffffff'],['남색','#14274e','#ffffff'],['금빛 베이지','#e2c48d','#3a2410'],['흐릿한 트리와 불빛','bokeh','#ffffff']];
+const PLACES=[['눈 오는 밤거리','🌨️','눈이 펑펑 오는 크리스마스 밤거리'],['크리스마스 시장','🎪','반짝이는 크리스마스 시장'],['따뜻한 카페 안','☕','따뜻한 불빛의 카페 안, 창밖에 눈'],['눈 덮인 공원','⛄','하얀 눈이 덮인 공원']];
+const WHOS=[['친구','👫'],['가족','👨‍👩‍👧'],['연인','💑'],['아이들','🧒'],['직장 동료','🧑‍💼']];
+const ENDS=[['트리 앞에서','🎄','트리 앞에서'],['선물과 함께','🎁','선물 상자 옆에서'],['창밖에 눈','❄️','눈이 내리는 창가에서'],['반짝이는 불빛','✨','반짝이는 불빛 아래에서']];
+const wa=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c%28?'과':'와')};
 const KEYS=['snowman cake','christmas cake design','christmas tree cake','눈사람 케이크','크리스마스 케이크 디자인'];
 
-const st={cafe:'구름 카페',shape:'round',cream:'하얀 생크림',fills:['딸기'],tops:['눈사람 인형'],sides:['크림 흘러내림','리본 띠'],board:'나무 받침',bg:'빨간색',name:'',nameEdited:false,useRef:false,saved:false,added:false};
+const st={cafe:'구름 카페',shape:'round',cream:'하얀 생크림',fills:['딸기'],tops:['눈사람 인형'],sides:['크림 흘러내림','리본 띠'],board:'나무 받침',bg:'빨간색',name:'',nameEdited:false,useRef:false,saved:false,added:false,place:'눈 오는 밤거리',who:'친구',end:'트리 앞에서'};
 const autoName=()=>{const pre={round:'',snowman:'눈사람 ',tree:'트리 ',box:'선물 상자 ',hat:'산타 모자 ',bear:'곰돌이 '}[st.shape];const t=st.shape==='round'&&st.tops[0]==='눈사람 인형'?'눈사람 ':'';return (pre||t)+(st.fills[0]||'')+' 케이크'};
 const cakeName=()=>(st.nameEdited&&st.name.trim())?st.name.trim():autoName();
 const cafe=()=>st.cafe||'우리 카페';
@@ -235,15 +239,15 @@ const promptB=()=>`소스 사진 속 케이크로 카페 광고판 10장을 만�
 카페 이름: ${v(cafe())}
 케이크 이름: ${v(cakeName())}
 
-1장: 눈이 펑펑 오는 크리스마스 밤거리
+1장: ${v(PLACES.find(z=>z[0]===st.place)[2])}
 2장: 반짝반짝 빛나는 ${v(cafe())}
 3장: "크리스마스 새 메뉴가 나왔어요!"
 4장: "${v(cakeName())} 짜잔!" 케이크를 크게
 5장: 케이크를 가까이서, ${v(st.tops.join(', ')||'장식')} 자세히
 6장: 케이크를 잘라서 속에 ${v(st.fills.join(', ')||'크림')}
-7장: 한 입 먹고 웃는 사람
-8장: 친구, 가족과 함께 먹어요
-9장: 트리 앞에서 "메리 크리스마스!"
+7장: 한 입 먹고 활짝 웃는 ${v(st.who)}
+8장: ${v(wa(st.who))} 함께 케이크를 나눠 먹어요
+9장: ${v(ENDS.find(z=>z[0]===st.end)[2])} "메리 크리스마스!"
 10장: "${v(cafe())}에서 만나요!"
 
 [광고판 규칙]
@@ -251,7 +255,7 @@ const promptB=()=>`소스 사진 속 케이크로 카페 광고판 10장을 만�
 - 한 장에 글자는 한 줄만, 크고 굵게, 정확하게
 - 모든 글자는 한국어로
 - 시키지 않은 글자는 넣지 않기`;
-const scenes=()=>{const e=SHAPES.find(z=>z[0]===st.shape)[2];return[['🌨️','눈 오는 밤거리'],['✨🏠✨','반짝반짝 '+cafe()],['📣','크리스마스 새 메뉴가 나왔어요!'],[e,cakeName()+' 짜잔!'],[e+'🔍','가까이서 자세히'],['🔪'+(FILLS.find(z=>z[0]===st.fills[0])||['','🍰'])[1],'속까지 맛있어요'],['😋','한 입 먹고 방긋'],['👨‍👩‍👧','함께 먹어요'],['🎄','메리 크리스마스!'],['📍',cafe()+'에서 만나요!']]};
+const scenes=()=>{const e=SHAPES.find(z=>z[0]===st.shape)[2];const P=PLACES.find(z=>z[0]===st.place),W=WHOS.find(z=>z[0]===st.who),E=ENDS.find(z=>z[0]===st.end);return[[P[1],P[0]],['✨🏠✨','반짝반짝 '+cafe()],['📣','크리스마스 새 메뉴가 나왔어요!'],[e,cakeName()+' 짜잔!'],[e+'🔍','가까이서 자세히'],['🔪'+(FILLS.find(z=>z[0]===st.fills[0])||['','🍰'])[1],'속까지 맛있어요'],['😋','한 입 먹고 방긋'],[W[1],wa(W[0])+' 함께 먹어요'],[E[1],'메리 크리스마스!'],['📍',cafe()+'에서 만나요!']]};
 
 const FIXA=['케이크가 장난감 같아요. 진짜 맛있어 보이게 해 주세요. 글자와 배경은 그대로 두세요.','케이크를 더 크게 해 주세요. 글자와 배경은 그대로 두세요.','글자가 틀렸어요. 글자를 정확하게 다시 써 주세요.','시키지 않은 글자는 지워 주세요.','속 재료가 더 잘 보이게 잘린 조각을 앞으로 보여 주세요.'];
 const FIXB=['케이크를 소스 사진과 똑같은 모양으로 바꿔 주세요.','글자가 틀렸어요. 글자를 정확하게 고쳐 주세요.','시키지 않은 글자는 지워 주세요.','사람이 더 즐겁게 웃으며 먹게 해 주세요.','케이크를 더 크게, 가운데에 넣어 주세요.'];
@@ -306,7 +310,15 @@ const STEPS=[
  {p:'B',t:'슬라이드 연필',h:()=>`<span class="n b">B-3</span><h2>✏️ 슬라이드 자료 연필을 눌러요</h2>
   <ol class="steplist"><li><span class="k">1</span>오른쪽 ‘스튜디오’ 칸을 봐요</li><li><span class="k">2</span>‘슬라이드 자료’ <b>글자는 누르지 말고</b></li><li><span class="k">3</span>옆에 있는 연필 ✏️ 을 클릭해요</li><li><span class="k">4</span>‘설명’을 쓰는 칸이 나와요</li></ol>
   <div class="ref">⚠️ 글자를 누르면 바로 만들어져서 내 주문서가 안 들어가요</div>`},
- {p:'B',t:'광고판 주문서',h:()=>`<span class="n b">B-4</span><h2>📺 광고판 주문서를 붙여 넣어요</h2>
+ {p:'B',t:'장면 고르기',h:()=>`<span class="n b">B-4</span><h2>🎬 광고판 장면을 골라요</h2><p class="hint">내가 고른 장면이 광고판에 들어가요.</p>
+  <div class="sub">1장: 어디에서 시작할까요?</div>`+grid(PLACES,z=>z[0]===st.place,em,'four').replace('class="grid ','class="grid gp ')+`
+  <div class="sub">7~8장: 누구와 먹을까요?</div>`+grid(WHOS,z=>z[0]===st.who,em).replace('class="grid ','class="grid gw ')+`
+  <div class="sub">9장: 마지막 장면은?</div>`+grid(ENDS,z=>z[0]===st.end,em,'four').replace('class="grid ','class="grid ge ')+`
+  <div class="sub">미리 보기</div><div class="mini" id="mini"></div><div class="mctl"><button id="m1">◀ 앞 장</button><button id="m2">다음 장 ▶</button></div>`,
+  on:()=>{const g=(cls,list,key,jump)=>{$(cls).onclick=e=>{const b=e.target.closest('.pick');if(!b)return;st[key]=list[+b.dataset.i][0];const keep=scrollY;show();scrollTo({top:keep});mi=jump;drawMini()}};
+   g('.gp',PLACES,'place',0);g('.gw',WHOS,'who',7);g('.ge',ENDS,'end',8);
+   drawMini();$('#m1').onclick=()=>{mi=Math.max(0,mi-1);drawMini()};$('#m2').onclick=()=>{mi=Math.min(9,mi+1);drawMini()}}},
+ {p:'B',t:'광고판 주문서',h:()=>`<span class="n b">B-5</span><h2>📺 광고판 주문서를 붙여 넣어요</h2>
   <div class="done-box">
    <button class="bigbtn" id="cB">📋 광고판 주문서 복사하기</button>
    <div class="how"><div><b>①</b>설명 칸 클릭</div><div><b>②</b><span class="key">Ctrl</span>+<span class="key">V</span></div><div><b>③</b>‘생성’ 클릭<br>10분쯤 기다려요</div></div>
@@ -314,7 +326,7 @@ const STEPS=[
    <div class="sub">이런 광고판이 나와요 (미리 보기)</div>
    <div class="mini" id="mini"></div><div class="mctl"><button id="m1">◀ 앞 장</button><button id="m2">다음 장 ▶</button></div>
   </div>`,on:()=>{copyBtn('cB','',promptB);mi=0;drawMini();$('#m1').onclick=()=>{mi=Math.max(0,mi-1);drawMini()};$('#m2').onclick=()=>{mi=Math.min(9,mi+1);drawMini()}}},
- {p:'B',t:'고치고 띄우기',h:()=>`<span class="n b">B-5</span><h2>고치고, 크게 띄워요</h2>
+ {p:'B',t:'고치고 띄우기',h:()=>`<span class="n b">B-6</span><h2>고치고, 크게 띄워요</h2>
   <ol class="steplist"><li><span class="k">1</span>10장을 넘기며 틀린 글자를 찾아요</li><li><span class="k">2</span>‘수정’ ✏️ 을 누르고, 고칠 장 아래 칸에 고칠 말을 붙여 넣어요</li><li><span class="k">3</span>고칠 장을 <b>다 적은 다음</b> ‘수정된 자료 생성’을 한 번만 눌러요</li><li><span class="k">4</span>‘슬라이드쇼’로 크게 띄워요 📺</li></ol>
   <div class="sub">고칠 말 (눌러서 복사)</div>${fixBox(FIXB,'fb')}
   <p class="big" style="font:26px Jua,sans-serif;margin-top:16px">🎤 “우리 카페 새 메뉴는 ${esc(cakeName())}예요!”</p>`,on:()=>bindFix('fb')}

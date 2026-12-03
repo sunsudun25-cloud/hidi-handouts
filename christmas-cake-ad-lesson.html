@@ -238,6 +238,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(-
 .path div{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px;text-align:center;font-weight:700;font-size:19px}
 .path .e{display:block;font-size:38px}
 .path .b{border-color:var(--green)}
+.path.p6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:760px){.path.p6{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="s"><div class="in">
   <span class="tag">학생용 페이지</span>
@@ -246,7 +248,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(-
   <h3>A 포스터</h3>
   <div class="path"><div><span class="e">🏠</span>카페 이름</div><div><span class="e">📌</span>참고 사진</div><div><span class="e">🎂</span>모양·크림·속</div><div><span class="e">⛄</span>위·옆 장식<br>받침·배경</div><div><span class="e">📋</span>포스터 주문서</div></div>
   <h3>B 광고판</h3>
-  <div class="path"><div class="b"><span class="e">⬇️</span>포스터 저장</div><div class="b"><span class="e">📓</span>노트북LM에 넣기</div><div class="b"><span class="e">📋</span>광고판 주문서</div><div class="b"><span class="e">✏️</span>고치기</div><div class="b"><span class="e">📺</span>슬라이드쇼</div></div>
+  <div class="path p6"><div class="b"><span class="e">⬇️</span>포스터 다운로드</div><div class="b"><span class="e">🧺</span>소스에 추가</div><div class="b"><span class="e">✏️</span>슬라이드 연필</div><div class="b"><span class="e">🎬</span>장면 고르기</div><div class="b"><span class="e">📋</span>광고판 주문서</div><div class="b"><span class="e">📺</span>고치고 띄우기</div></div>
   <div class="tnote">선생님: 학생용 페이지 링크를 미리 공유해 두거나, HTML 파일을 학생 PC에 넣어 두세요. A에서 고른 케이크는 B 주문서에 자동으로 이어져요.</div>
 </div></section>
 
@@ -412,7 +414,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(-
   <p>학생은 학생용 페이지에서 자기 케이크로 만든 주문서를 복사해요.</p>
   <pre class="prompt" id="pB"></pre>
   <button class="btn main" data-copy="pB">📋 예시 복사하기</button><span class="copied" aria-live="polite"></span>
-  <div class="tnote">“모든 장에 소스 사진 속 케이크를 똑같은 모양으로”가 중요해요. 이 줄이 있어야 10장 모두 학생이 만든 케이크가 나와요.</div>
+  <div class="tnote">“모든 장에 소스 사진 속 케이크를 똑같은 모양으로”가 중요해요. 이 줄이 있어야 10장 모두 학생이 만든 케이크가 나와요.<br>학생마다 달라지는 곳: 카페·케이크 이름, 5장 장식, 6장 속 재료, 그리고 ‘장면 고르기’에서 고른 1장 장소, 7~8장 함께 먹는 사람, 9장 마지막 장면.</div>
 </div></section>
 
 <!-- 16 광고판 미리 보기 -->
