@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습지 — AI와 함께하는 스마트한 일상 2회기 (유튜브 → 한 장 요약 그림 · 디카시)</title>
+<style>
+:root{--navy:#14284b;--navy2:#1f3d6e;--sky:#4aa8e0;--sky-l:#e6f3fb;--sky-m:#b9def4;--red:#d93a2f;--teal:#13917f;--purple:#7a52c7;--muted:#4a5a73;--bg:#f6f9fc;--ease:cubic-bezier(.22,.8,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--navy);font-size:22px;line-height:1.65;word-break:keep-all}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:26px 20px 24px}
+.hero .in,.wrap{max-width:760px;margin:0 auto}
+.hero small{display:inline-block;background:rgba(255,255,255,.16);padding:4px 14px;border-radius:999px;font-size:17px;font-weight:800}
+.hero h1{font-size:30px;line-height:1.35;margin:12px 0 6px}
+.hero p{font-size:19px;opacity:.9}
+.hero input{width:100%;margin-top:14px;min-height:58px;border-radius:14px;border:none;padding:0 16px;font-size:22px}
+.tabs{position:sticky;top:0;z-index:10;display:flex;background:#fff;border-bottom:2px solid #dde6f0}
+.tabs button{flex:1;min-height:64px;border:none;background:#fff;font-size:21px;font-weight:800;color:var(--muted);border-bottom:5px solid transparent;transition:all .4s}
+.tabs button.on{color:var(--navy);border-bottom-color:var(--sky)}
+.wrap{padding:6px 16px 120px}
+.pane{display:none}.pane.on{display:block;animation:fade .6s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2{font-size:26px;margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .n{flex:0 0 46px;height:46px;border-radius:14px;color:#fff;display:grid;place-items:center;font-size:22px}
+.card{background:#fff;border-radius:20px;padding:20px;border:2px solid #dfe8f2;margin-bottom:14px}
+.small{font-size:18px;color:var(--muted)}
+/* check */
+.chk{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid #eef2f7;cursor:pointer}
+.chk:last-child{border-bottom:none}
+.chk .box{flex:0 0 42px;height:42px;border-radius:12px;border:4px solid var(--sky);display:grid;place-items:center;color:#fff;font-weight:900;font-size:24px;transition:all .4s}
+.chk.on .box{background:var(--teal);border-color:var(--teal)}
+.chk.on span{color:var(--muted)}
+/* rules */
+.rule{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #eef2f7}
+.rule:last-child{border-bottom:none}
+.dot{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;margin-top:3px}
+/* steps */
+.step{display:flex;align-items:center;gap:14px;padding:12px 0}
+.step .num{flex:0 0 48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}
+.step.hl .num{background:var(--red)}
+.step .k{display:inline-block;background:var(--sky-l);border:2px solid var(--sky-m);border-radius:10px;padding:0 10px;font-weight:800}
+.step.hl .k{border-color:var(--red);background:#fdecea}
+/* prompt */
+.pbox{background:#0f1e38;color:#e3eefa;border-radius:18px;padding:18px 20px;font-size:19px;line-height:1.75;white-space:pre-wrap;max-height:300px;overflow:auto}
+.cbtn{display:block;width:100%;min-height:68px;margin-top:10px;border-radius:16px;border:none;background:var(--sky);color:#fff;font-size:23px;font-weight:900;transition:background .3s,transform .2s}
+.cbtn:active{transform:scale(.98)}
+.cbtn.ok{background:var(--teal)}
+/* say chips */
+.say{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sky-l);border-radius:16px;padding:12px 12px 12px 18px;margin-bottom:10px;font-size:21px;font-weight:700}
+.say button{flex:0 0 auto;min-height:52px;padding:0 16px;border-radius:12px;border:none;background:var(--navy);color:#fff;font-size:18px;font-weight:800}
+.say button.ok{background:var(--teal)}
+/* topics */
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic{min-height:96px;border-radius:18px;border:3px solid #dfe8f2;background:#fff;font-size:21px;font-weight:800;color:var(--navy);transition:all .4s}
+.topic .e{display:block;font-size:34px}
+.topic.on{border-color:var(--sky);background:var(--sky-l)}
+.qshow{margin-top:12px;background:var(--navy);color:#fff;border-radius:18px;padding:18px 20px;font-size:21px;min-height:80px}
+textarea,input.t{width:100%;border:3px solid #d6e3f0;border-radius:16px;padding:14px 16px;font-size:22px;line-height:1.7;background:#fff}
+textarea:focus,input.t:focus{outline:none;border-color:var(--sky)}
+textarea{min-height:110px;resize:vertical}
+label.f{display:block;font-weight:800;margin:14px 0 6px}
+.mic{display:flex;align-items:center;gap:12px;background:#fff8eb;border:2px solid #f0c27a;border-radius:16px;padding:12px 16px;font-size:19px;margin-top:10px}
+.mic .mi{font-size:30px}
+.yn{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eef2f7}
+.yn:last-child{border-bottom:none}
+.yn .tag{font-weight:900;color:#fff;border-radius:10px;padding:4px 12px;font-size:18px;text-align:center}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #dde6f0;padding:10px 12px;display:flex;gap:10px;justify-content:center;z-index:20}
+.bottom button{flex:1;max-width:340px;min-height:64px;border-radius:16px;font-size:21px;font-weight:900;border:3px solid var(--navy);background:#fff;color:var(--navy)}
+.bottom button.primary{background:var(--navy);color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:14px 24px;border-radius:14px;font-weight:800;font-size:20px;opacity:0;pointer-events:none;transition:all .5s var(--ease);z-index:30;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:24px;font-size:16px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+
+.pbox.easy{max-height:none!important;overflow:visible!important;font-size:1.12em;line-height:1.7;background:#f2fbf8;border:3px solid #13917f;color:#14284b}
+details.more{margin-top:12px;border:2px dashed #c8d6e5;border-radius:14px;padding:10px 14px;background:#fff}
+details.more summary{cursor:pointer;font-weight:800;color:#1f3d6e;min-height:44px;display:flex;align-items:center}
+details.more .more-tip{color:#4a5a73;margin:6px 0 8px;font-size:.92em}
+details.more .pbox{font-size:.9em}
+.cbtn.sub{background:#1f3d6e}
+
+.recipe{background:#fff4e5;border:2px solid #f0c27a;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:19px}
+table.rate{width:100%;border-collapse:collapse;font-size:17px}.rate th,.rate td{border:1.5px solid #dfe8f2;padding:6px}.rate th{background:#e6f3fb}
+.stars{white-space:nowrap}.stars button{background:none;border:none;font-size:24px;color:#c8d6e5;padding:0;min-width:24px;min-height:40px}.stars button.on{color:#f2b01e}
+.pk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.pk>span{flex:0 0 100%;font-weight:800;color:#8a1f1f}.pk button{min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #c23b3b;background:#fff;color:#8a1f1f;font:inherit;font-size:16px;font-weight:800}.pk button.on{background:#c23b3b;color:#fff}
+.tip{border:2.5px solid #9cc6ea;background:#f3f9fe}.caution{border:2.5px solid #e7a29b;background:#fff6f5}
+.golink{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:10px;border-radius:14px;background:#7a52c7;color:#fff;font-weight:900;font-size:20px;text-decoration:none}
+</style></head><body>
+<header class="hero"><div class="in">
+  <small>AI와 함께하는 스마트한 일상 · 2회기 실습지</small>
+  <h1>유튜브 영상을<br>한 장 요약 그림으로</h1>
+  <p>파란 [복사] 버튼을 누르면 글이 복사돼요</p>
+  <input id="who" class="save" placeholder="성함을 적어 주세요">
+</div></header>
+<nav class="tabs"><button class="on" data-p="p1">① 영상 정리</button><button data-p="p2">② 요약 그림</button><button data-p="p3">③ 디카시</button></nav>
+
+<div class="wrap">
+<div class="pane on" id="p1">
+  <h2><span class="n" style="background:var(--navy2)">✓</span>시작 전 확인</h2>
+  <div class="card">
+    <div class="chk" data-k="a1"><div class="box">✓</div><span>제미나이 앱에 로그인했어요</span></div>
+    <div class="chk" data-k="a2"><div class="box">✓</div><span>유튜브 앱이 있어요</span></div>
+    <div class="chk" data-k="a3"><div class="box">✓</div><span>와이파이가 연결돼 있어요</span></div>
+  </div>
+  <h2><span class="n" style="background:var(--red)">!</span>약속</h2>
+  <div class="card">
+    <div class="rule"><span class="dot" style="background:#e7a93a">!</span><div>AI 정리도 <b>틀릴 수 있어요</b> — 건강·돈 이야기는 꼭 확인해요</div></div>
+    <div class="rule"><span class="dot" style="background:#e7a93a">!</span><div>영상을 만든 사람이 있어요 — 요약 그림은 <b>나와 가족만</b> 봐요</div></div>
+    <div class="rule"><span class="dot" style="background:var(--teal)">○</span><div>모르면 언제든 손 들기 ✋</div></div>
+  </div>
+  <div class="card tip"><b>⌨️ 키보드 없이 해요</b>
+    <div class="rule"><span class="dot" style="background:#2f6fb5">1</span><div>영상 주소는 <span class="k">링크 복사</span>로 가져가요</div></div>
+    <div class="rule"><span class="dot" style="background:#2f6fb5">2</span><div>말은 <span class="k">🎤</span> 마이크로 해요</div></div>
+    <div class="rule"><span class="dot" style="background:#2f6fb5">3</span><div>긴 글은 이 실습지 <span class="k">복사</span>로 해요</div></div>
+  </div>
+
+  <h2><span class="n" style="background:#2f6fb5">1</span>유튜브 영상 가져오기</h2>
+  <div class="card">
+    <div class="step"><span class="num">1</span><div>유튜브 검색창 <span class="k">🎤</span> → 말로 검색 <span class="small">예) “당뇨에 좋은 음식”</span></div></div>
+    <div class="step"><span class="num">2</span><div>보고 싶은 영상 옆 <span class="k">⋮</span> (점 세 개) 누르기</div></div>
+    <div class="step"><span class="num">3</span><div><span class="k">공유</span> 누르기</div></div>
+    <div class="step hl"><span class="num">4</span><div><span class="k">링크 복사</span> 누르기 👆 <span class="small">목록에 제미나이는 없어요 — 복사해서 가져가요</span></div></div>
+    <div class="step"><span class="num">5</span><div>제미나이 입력창을 <b>길게 눌러</b> <span class="k">붙여넣기</span></div></div>
+    <div class="step"><span class="num">6</span><div>이어서 아래 글을 붙여넣거나 🎤로 말하고 <span class="k">↑</span></div></div>
+  </div>
+  <div class="say"><span>“이 영상 내용을 쉬운 말로 3줄로 정리해 줘.”</span><button data-say="이 영상 내용을 쉬운 말로 3줄로 정리해 줘.">복사</button></div>
+  <h2><span class="n" style="background:#2f6fb5">2</span>더 쉽게 받기 — 하나 골라 보내요</h2>
+  <p style="margin-top:8px"><b>⭐ 중요한 것만</b></p><div class="say"><span>“중요한 것 3가지만 알려 줘.”</span><button data-say="중요한 것 3가지만 알려 줘.">복사</button></div><p style="margin-top:8px"><b>👣 순서대로</b></p><div class="say"><span>“따라 할 순서대로 번호를 붙여 알려 줘.”</span><button data-say="따라 할 순서대로 번호를 붙여 알려 줘.">복사</button></div><p style="margin-top:8px"><b>🗣️ 더 쉽게</b></p><div class="say"><span>“더 쉬운 말로 다시 말해 줘.”</span><button data-say="더 쉬운 말로 다시 말해 줘.">복사</button></div>
+  <p class="small">⚠ 영상에 없는 말이 섞일 수 있어요. 약·치료는 꼭 의사와 상의해요.</p>
+  <div class="chk" data-k="s1" style="margin-top:8px"><div class="box">✓</div><span>영상 내용 정리를 받았어요</span></div>
+</div>
+
+<div class="pane" id="p2">
+  <h2><span class="n" style="background:var(--teal)">?</span>한 장 요약 그림이란?</h2>
+  <div class="card"><p>영상 내용을 <b>휴대폰 화면 크기 세로(9대 16)</b> 그림 한 장에 담은 것이에요. <b>큰 제목 하나 + 짧은 글 3줄 + 그림</b>. 갤러리에 두고 언제든 꺼내 봐요.</p></div>
+  <h2><span class="n" style="background:var(--teal)">1</span>따라 하기</h2>
+  <div class="card">
+    <div class="step hl"><span class="num">1</span><div><b>같은 대화창</b>에서 계속해요 👆 <span class="small">새 채팅을 열지 않아요</span></div></div>
+    <div class="step"><span class="num">2</span><div>아래 글을 복사해 붙여넣고 <span class="k">↑</span></div></div>
+    <div class="step"><span class="num">3</span><div>잠시 기다리기 ⏳</div></div>
+    <div class="step"><span class="num">4</span><div>그림을 <b>길게 누르고</b> <span class="k">⬇ 저장</span> → 갤러리 확인</div></div>
+  </div>
+  <div class="say"><span>“방금 정리한 내용으로 휴대폰 화면 크기 세로 한 장 요약 그림을 만들어 줘. 큰 제목 하나, 짧은 글 3줄, 그림을 넣고 글씨는 크게 해 줘.”</span><button data-say="방금 정리한 내용으로 휴대폰 화면 크기 세로 한 장 요약 그림을 만들어 줘. 큰 제목 하나, 짧은 글 3줄, 그림을 넣고 글씨는 크게 해 줘.">복사</button></div>
+  <h2><span class="n" style="background:var(--teal)">2</span>이럴 땐 이렇게 말해요</h2>
+  <p style="margin-top:8px"><b>😟 글자가 깨졌어요</b></p><div class="say"><span>“글자를 또박또박 다시 써 줘.”</span><button data-say="글자를 또박또박 다시 써 줘.">복사</button></div><p style="margin-top:8px"><b>😟 글씨가 작아요</b></p><div class="say"><span>“글씨를 더 크게, 글은 더 짧게 해 줘.”</span><button data-say="글씨를 더 크게, 글은 더 짧게 해 줘.">복사</button></div><p style="margin-top:8px"><b>😟 가로로 나왔어요</b></p><div class="say"><span>“휴대폰 화면 크기, 세로(9대 16)로 다시 만들어 줘.”</span><button data-say="휴대폰 화면 크기, 세로(9대 16)로 다시 만들어 줘.">복사</button></div><p style="margin-top:8px"><b>😟 영상에 없는 말이 있어요</b></p><div class="say"><span>“영상에 나온 내용만 넣어 줘.”</span><button data-say="영상에 나온 내용만 넣어 줘.">복사</button></div>
+  <h2><span class="n" style="background:#c23b3b">✋</span>실습 활동 — 셋 중 하나</h2>
+  <p>주제 하나를 골라 유튜브에서 🎤로 검색 → ① 영상 정리 → ② 요약 그림까지 해 봐요.</p>
+  <p style="margin-top:8px"><b>🧘 건강 체조</b></p><div class="say"><span>“의자에 앉아서 하는 체조”</span><button data-say="의자에 앉아서 하는 체조">복사</button></div><p style="margin-top:8px"><b>🍳 쉬운 반찬</b></p><div class="say"><span>“전자레인지 계란찜 만들기”</span><button data-say="전자레인지 계란찜 만들기">복사</button></div><p style="margin-top:8px"><b>🛡️ 생활 정보</b></p><div class="say"><span>“보이스피싱 예방법”</span><button data-say="보이스피싱 예방법">복사</button></div>
+  <label class="f">내가 찾고 싶은 영상 (직접 쓰기)</label>
+  <textarea class="save" id="myTopic" placeholder="예: 무릎에 좋은 운동"></textarea>
+  <button class="cbtn" id="cpTopic">📋 내 글 복사</button>
+  <div class="chk" data-k="p1" style="margin-top:8px"><div class="box">✓</div><span>요약 그림을 갤러리에 저장했어요</span></div>
+  <div class="chk" data-k="p2"><div class="box">✓</div><span>가족 단톡방에 하나 보냈어요 🎉</span></div>
+</div>
+
+<div class="pane" id="p3">
+  <h2><span class="n" style="background:#7a52c7">?</span>디카시가 뭐예요?</h2>
+  <div class="card"><p><b>사진 한 장 + 짧은 시 다섯 줄</b>. 디카(디지털카메라, 휴대폰)로 찍은 사진에 붙이는 시예요. 오늘은 <b>제미나이가 시를 써 주고, 사진 위에 얹어</b> 줘요.</p></div>
+  <h2><span class="n" style="background:#7a52c7">1</span>따라 하기</h2>
+  <div class="card">
+    <div class="step"><span class="num">1</span><div>제미나이 입력창 왼쪽 <span class="k">＋</span> 누르기 <span class="small">새 채팅에서 시작해요</span></div></div>
+    <div class="step hl"><span class="num">2</span><div><span class="k">사진</span> 누르고 갤러리에서 <b>한 장</b> 고르기 👆 <span class="small">꽃, 하늘, 밥상, 동네 풍경…</span></div></div>
+    <div class="step"><span class="num">3</span><div>아래 <b>시 부탁</b>을 붙여넣고 <span class="k">↑</span></div></div>
+    <div class="step"><span class="num">4</span><div>시가 나와요 — <b>소리 내어</b> 읽어 봐요</div></div>
+    <div class="step"><span class="num">5</span><div>아래 <b>사진에 넣기</b>를 붙여넣고 <span class="k">↑</span></div></div>
+    <div class="step"><span class="num">6</span><div>그림을 <b>길게 누르고</b> <span class="k">⬇ 저장</span> → 카톡으로 보내기</div></div>
+  </div>
+  <p><b>✍️ 시 부탁</b></p><div class="say"><span>“이 사진으로 디카시를 써 줘. 5줄 이내로, 따뜻한 느낌으로 써 줘.”</span><button data-say="이 사진으로 디카시를 써 줘. 5줄 이내로, 따뜻한 느낌으로 써 줘.">복사</button></div>
+  <p style="margin-top:10px"><b>🖼 사진에 넣기</b></p><div class="say"><span>“이 시를 사진 위에 크게 넣어 줘. 글자는 또박또박 잘 보이게 해 줘.”</span><button data-say="이 시를 사진 위에 크게 넣어 줘. 글자는 또박또박 잘 보이게 해 줘.">복사</button></div>
+  <h2><span class="n" style="background:#7a52c7">2</span>시를 바꾸고 싶을 때</h2>
+  <p style="margin-top:8px"><b>✂️ 더 짧게</b></p><div class="say"><span>“더 짧게 3줄로 써 줘.”</span><button data-say="더 짧게 3줄로 써 줘.">복사</button></div><p style="margin-top:8px"><b>👶 손주에게 보내듯</b></p><div class="say"><span>“손주에게 들려주듯 다정하게 써 줘.”</span><button data-say="손주에게 들려주듯 다정하게 써 줘.">복사</button></div><p style="margin-top:8px"><b>😊 더 밝게</b></p><div class="say"><span>“더 밝고 기분 좋은 느낌으로 써 줘.”</span><button data-say="더 밝고 기분 좋은 느낌으로 써 줘.">복사</button></div>
+  <p class="small">결정은 내가 해요 👑 — 마음에 드는 시가 나올 때까지 바꿔 달라고 해도 돼요</p>
+  <label class="f">내 시를 직접 고쳐 쓰기</label>
+  <textarea class="save" id="myPoem" placeholder="AI가 써 준 시에서 내 말로 바꾸고 싶은 줄을 적어 보세요"></textarea>
+  <button class="cbtn" id="cpPoem">📋 내 글 복사</button>
+  <h2><span class="n" style="background:var(--navy2)">✓</span>마무리</h2>
+  <div class="card">
+    <div class="chk" data-k="d1"><div class="box">✓</div><span>디카시 그림을 갤러리에 저장했어요</span></div>
+    <div class="chk" data-k="d2"><div class="box">✓</div><span>요약 그림과 디카시를 가족에게 보냈어요 🎉</span></div>
+  </div>
+</div>
+
+<p class="foot">하이디 교육컨설팅 · 강사 최선희 · 2026년 12월<br>메뉴 위치는 바뀔 수 있어요 · 적은 글은 이 휴대폰에만 저장돼요</p>
+</div>
+
+<div class="bottom"><button id="top">⬆ 맨 위로</button><button class="primary" id="help">✋ 도움이 필요해요</button></div>
+<div class="toast" id="toast">복사됐어요!</div>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='hidi-dongnae-ai-2-v1';let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+function toast(m,ms){const t=$('#toast');t.textContent=m||'복사됐어요!';t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms||1800);}
+function legacyCopy(text){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.appendChild(a);
+  let r=false;try{a.focus();a.select();a.setSelectionRange(0,text.length);r=document.execCommand('copy');}catch(e){r=false;}a.remove();return r;}
+function showManual(text){let m=document.getElementById('manualCopy');
+  if(!m){m=document.createElement('div');m.id='manualCopy';m.style.cssText='position:fixed;inset:0;background:rgba(10,20,40,.75);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML='<div style="background:#fff;border-radius:20px;padding:18px;width:100%;max-width:640px;font-family:inherit;color:#14284b">'+
+      '<div style="font-size:21px;font-weight:900;margin-bottom:6px">📋 이 휴대폰은 자동 복사가 막혀 있어요</div>'+
+      '<div style="font-size:18px;margin-bottom:10px">아래 글을 <b>길게 눌러</b> → <b>모두 선택</b> → <b>복사</b>를 눌러 주세요</div>'+
+      '<textarea readonly style="width:100%;height:46vh;font-size:18px;line-height:1.6;border:3px solid #4aa8e0;border-radius:14px;padding:12px;font-family:inherit"></textarea>'+
+      '<div style="display:flex;gap:10px;margin-top:10px"><button data-act="sel" style="flex:1;min-height:60px;border-radius:14px;border:3px solid #14284b;background:#fff;font-size:20px;font-weight:900;color:#14284b">전체 선택</button>'+
+      '<button data-act="close" style="flex:1;min-height:60px;border-radius:14px;border:none;background:#14284b;color:#fff;font-size:20px;font-weight:900">닫기</button></div></div>';
+    document.body.appendChild(m);
+    m.querySelector('[data-act=close]').onclick=()=>{m.style.display='none';};
+    m.querySelector('[data-act=sel]').onclick=()=>{const t=m.querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);};}
+  const t=m.querySelector('textarea');t.value=text;m.style.display='flex';setTimeout(()=>{t.focus();t.select();t.setSelectionRange(0,t.value.length);},50);}
+function smartCopy(text,ok){const fail=()=>{if(legacyCopy(text))ok();else showManual(text);};
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok).catch(fail);}else fail();}catch(e){fail();}}
+
+function copy(text,btn,label){const ok=()=>{toast('복사됐어요! 입력창을 길게 눌러 붙여넣기');if(btn){btn.classList.add('ok');btn.textContent='✓ 복사됐어요';setTimeout(()=>{btn.classList.remove('ok');btn.textContent=label;},2000);}};smartCopy(text,ok);}
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));st.tab=b.dataset.p;save();window.scrollTo({top:0,behavior:'smooth'});});
+if(st.tab){const b=$('.tabs button[data-p="'+st.tab+'"]');if(b)b.click();}
+$$('.save').forEach(el=>{if(st[el.id])el.value=st[el.id];el.addEventListener('input',()=>{st[el.id]=el.value;save();});});
+$$('.chk').forEach(c=>{if(st['c'+c.dataset.k])c.classList.add('on');c.onclick=()=>{c.classList.toggle('on');st['c'+c.dataset.k]=c.classList.contains('on');save();};});
+$$('[data-say]').forEach(b=>b.onclick=()=>copy(b.dataset.say,b,'복사'));
+//$$('.stars').forEach(s=>{const bs=$$('button',s),k='s'+s.dataset.k;const set=n=>bs.forEach((x,j)=>x.classList.toggle('on',j<n));if(st[k])set(st[k]);bs.forEach((b,j)=>b.onclick=()=>{set(j+1);st[k]=j+1;save();});});
+const mine=(id,bid)=>{$(bid).onclick=e=>{const v=$(id).value.trim();if(!v){toast('칸이 비어 있어요');return;}copy(v,e.currentTarget,'📋 내 글 복사');};};
+mine('#myTopic','#cpTopic');mine('#myPoem','#cpPoem');
+$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+$('#help').onclick=()=>toast('✋ 손을 들어 주세요. 강사가 갈게요!',2500);
+})();
+</script></body></html>
