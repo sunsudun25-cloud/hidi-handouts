@@ -125,6 +125,19 @@ textarea{width:100%;min-height:90px;font-size:20px;font-family:inherit;border:3p
   <label class="chk"><input type="checkbox" data-k="c4"> 한 번 고쳐 달라고 요청했어요</label>
 </div>
 
+<div class="card teal">
+  <span class="tag teal">더 해 보기</span><h3>태스크 활용 1~100위에서 골라 써 보기</h3>
+  <p>버튼을 누르면 <b>새 탭</b>에 글이 열려요. 1위~100위 예시 중 <b>나에게 맞는 것 1개</b>를 골라 내 지시서로 바꿔 써요.</p>
+  <a class="btn sky" href="https://cocojuan.com/gemini-task-how-to-use/" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">🔗 태스크 활용 1~100위 글 열기</a>
+  <div class="field" style="margin-top:12px"><label>고른 번호</label><input type="text" id="pickNo" maxlength="20" placeholder="예: 37위"></div>
+  <div class="field"><label>예시 제목</label><input type="text" id="pickTitle" maxlength="60" placeholder="고른 예시의 제목"></div>
+  <p style="margin:8px 0 4px"><b>내 지시서</b> (목표 · 조건 · 빼야 할 것 · 결과 형식 · 저장 위치 + 출처 링크)</p>
+  <textarea id="pickPrompt" placeholder="예: 매주 월요일 아침에, 부산 지역 바리스타 자격증 시험 일정을 공식 사이트에서 찾아 표로 정리해 줘. 광고 글은 빼고, 출처 링크를 붙여서 구글 문서로 저장해 줘."></textarea>
+  <button class="btn sky" data-copy="pickPrompt" style="margin-top:8px">📋 내 지시서 복사하기</button>
+  <label class="chk"><input type="checkbox" data-k="pk1"> 고른 예시를 내 지시서로 바꿔 태스크에 보냈어요</label>
+  <p class="mini">⚠️ 한국 계정은 결제·전화 예약이 안 돼요. 비밀번호·주민번호·전화번호는 넣지 않아요.</p>
+</div>
+
 <!-- ===== 2교시 ===== -->
 <h2 class="period" id="p2">2교시 · 예약 태스크와 스킬</h2>
 
@@ -310,7 +323,7 @@ textarea{width:100%;min-height:90px;font-size:20px;font-family:inherit;border:3p
   var store={};
   try{store=JSON.parse(localStorage.getItem('hidi-ws-gemini-v2')||'{}')}catch(e){store={}}
   function save(){try{localStorage.setItem('hidi-ws-gemini-v2',JSON.stringify(store))}catch(e){}}
-  ['myName','shop','menu','memo','tone','str','font','poMenu','poPrice','poTitle','poRatio','c1','c2','c3'].forEach(function(id){
+  ['myName','shop','menu','memo','tone','str','pickNo','pickTitle','pickPrompt','font','poMenu','poPrice','poTitle','poRatio','c1','c2','c3'].forEach(function(id){
     var el=$(id); if(store['f_'+id]!==undefined) el.value=store['f_'+id];
     var h=function(){store['f_'+id]=el.value;save();build()}; el.addEventListener('input',h); el.addEventListener('change',h);
   });
@@ -345,7 +358,7 @@ textarea{width:100%;min-height:90px;font-size:20px;font-family:inherit;border:3p
   document.querySelectorAll('[data-copy]').forEach(function(b){
     var label=b.textContent;
     b.onclick=function(){
-      var t=$(b.getAttribute('data-copy')).innerText;
+      var el0=$(b.getAttribute('data-copy')),t=(el0.tagName==='TEXTAREA'?el0.value:el0.innerText);
       if(t.indexOf('👆')===0){b.textContent='먼저 골라요 👆';setTimeout(function(){b.textContent=label},1800);return;}
       var done=function(){b.textContent='복사됐어요 ✔ (Ctrl+V)';setTimeout(function(){b.textContent=label},2500)};
       function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}
